@@ -1,0 +1,1 @@
+export { statisticsRepository } from './statistics.repository';

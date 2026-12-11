@@ -1,0 +1,82 @@
+{
+  "contact_sheet": "C:\\Users\\soule\\Documents\\PHP\\pgi-edm-frontend\\presentation\\qa\\visual_review\\contact_sheet.jpg",
+  "failed_stage": "build",
+  "failure_category": "build_failure",
+  "generated_at": "2026-10-23T09:43:26.514258+00:00",
+  "next_action": "Fix the reported source or asset error; do not patch the generated PPTX.",
+  "outline": "C:\\Users\\soule\\Documents\\PHP\\pgi-edm-frontend\\presentation\\outline.json",
+  "outline_sha256": "0f92b771f78202213847d8137bdc5229703d2177a5c406977bfeb11c38b2032b",
+  "output": "C:\\Users\\soule\\Documents\\PHP\\pgi-edm-frontend\\presentation\\PGI-EDM_Presentation.pptx",
+  "output_exists": false,
+  "output_sha256": "",
+  "passed": false,
+  "qa_counts": {
+    "accessibility_error_count": 0,
+    "accessibility_warning_count": 0,
+    "design_error_count": 0,
+    "design_warning_count": 0,
+    "geometry_error_count": 0,
+    "geometry_warning_count": 0,
+    "overflow_count": 0,
+    "overlap_count": 0,
+    "source_fidelity_error_count": 0,
+    "source_fidelity_warning_count": 0,
+    "visual_review_warning_count": 0,
+    "visual_warning_count": 0,
+    "whitespace_warning_count": 0
+  },
+  "qa_dir": "C:\\Users\\soule\\Documents\\PHP\\pgi-edm-frontend\\presentation\\qa",
+  "qa_report": "C:\\Users\\soule\\Documents\\PHP\\pgi-edm-frontend\\presentation\\qa\\qa_report.json",
+  "readability": {
+    "min_body_pt": 16.0,
+    "min_metadata_pt": 9.0,
+    "min_support_pt": 13.0
+  },
+  "render_cache": {
+    "status": "not_completed"
+  },
+  "render_status": "not_completed",
+  "schema_version": "quick-deck-finalization/v1",
+  "stages": [
+    {
+      "accepted": true,
+      "accepted_returncodes": [
+        0,
+        1
+      ],
+      "command": [
+        "C:\\Users\\soule\\.config\\opencode\\skills\\presentation-skill-main\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\soule\\.config\\opencode\\skills\\presentation-skill-main\\scripts\\preflight.py",
+        "--outline",
+        "C:\\Users\\soule\\Documents\\PHP\\pgi-edm-frontend\\presentation\\outline.json"
+      ],
+      "duration_seconds": 0.308,
+      "returncode": 1,
+      "stage": "preflight"
+    },
+    {
+      "accepted": false,
+      "accepted_returncodes": [
+        0
+      ],
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\soule\\.config\\opencode\\skills\\presentation-skill-main\\scripts\\build_deck_pptxgenjs.js",
+        "--outline",
+        "C:\\Users\\soule\\Documents\\PHP\\pgi-edm-frontend\\presentation\\outline.json",
+        "--output",
+        "C:\\Users\\soule\\Documents\\PHP\\pgi-edm-frontend\\presentation\\PGI-EDM_Presentation.pptx",
+        "--style-preset",
+        "midnight-neon"
+      ],
+      "duration_seconds": 0.812,
+      "returncode": 1,
+      "stage": "build"
+    }
+  ],
+  "style_preset": "midnight-neon",
+  "style_resolution_basis": "outline_design_choice",
+  "timing_scope": "Pipeline only; excludes model authoring and visual judgment.",
+  "total_duration_seconds": 1.12,
+  "visual_inspection_status": "not_recorded"
+}

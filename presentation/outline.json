@@ -1,0 +1,172 @@
+{
+  "title": "PGI-EDM : Plateforme Intégrée de Gestion et d'Exploitation du Réseau EDM-SA",
+  "subtitle": "Présentation à destination de la Direction",
+  "deck_style": {
+    "font_pair": "system_clean_v1",
+    "palette_key": "data-heavy-boardroom",
+    "visual_density": "medium"
+  },
+  "slides": [
+    {
+      "type": "title",
+      "title": "PGI-EDM",
+      "subtitle": "Plateforme Intégrée de Gestion et d'Exploitation du Réseau\nÉnergie du Mali (EDM-SA)"
+    },
+    {
+      "type": "content",
+      "slide_intent": "context",
+      "role": "evidence",
+      "title": "Contexte",
+      "bullets": [
+        "EDM-SA (Énergie du Mali) assure la production, le transport, la distribution et la commercialisation de l'électricité au Mali",
+        "Besoin de moderniser la gestion du réseau électrique et d'unifier les processus métier",
+        "Gestion autrefois dispersée entre plusieurs supports (papier, tableurs, applications hétérogènes)",
+        "Nécessité d'une solution centralisée, sécurisée et traçable pour le personnel interne"
+      ]
+    },
+    {
+      "type": "content",
+      "slide_intent": "context",
+      "role": "comparison",
+      "title": "Problématique",
+      "bullets": [
+        "Manque d'unification entre les différents services (Abonnés, Compteurs, Incidents, Réclamations, Missions)",
+        "Absence de traçabilité globale des interventions et du cycle de vie des actifs",
+        "Difficulté à assurer le suivi en temps réel et à générer des rapports consolidés",
+        "Risque de perte d'informations et faible visibilité pour le pilotage",
+        "Besoin de renforcement du contrôle, de la sécurité et de l'audit"
+      ]
+    },
+    {
+      "type": "content",
+      "slide_intent": "recommendation",
+      "role": "evidence",
+      "title": "Objectifs",
+      "bullets": [
+        "Centraliser la gestion des abonnés, installations, compteurs et consommations",
+        "Digitaliser le traitement des incidents, réclamations et missions terrain",
+        "Assurer la traçabilité complète via un journal d'audit",
+        "Gérer les inspections, documents et rapports de manière unifiée",
+        "Fournir des indicateurs de pilotage (tableau de bord, statistiques)",
+        "Sécuriser l'accès par rôles et permissions (contrôle granulaire)",
+        "Assurer l'interopérabilité entre frontend Next.js et backend Laravel via API REST"
+      ]
+    },
+    {
+      "type": "content",
+      "slide_intent": "evidence",
+      "role": "evidence",
+      "title": "Fonctionnalités principales",
+      "bullets": [
+        "Pilotage : Tableau de bord, Statistiques, Rapports, Journal d'audit",
+        "Territoire : Localisation (régions/villes/communes/quartiers), Abonnés, Installations",
+        "Réseau : Compteurs, Consommations, Incidents",
+        "Travaux : Missions, Inspections",
+        "Service : Réclamations, Notifications",
+        "Administration : Utilisateurs/Rôles/Permissions, Documents, Paramètres"
+      ]
+    },
+    {
+      "type": "content",
+      "slide_intent": "evidence",
+      "role": "comparison",
+      "title": "Technologies utilisées",
+      "bullets": [
+        "Frontend : Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS v4",
+        "UI/UX : Composants maison, react-icons, Chart.js/Recharts",
+        "State Management : Zustand",
+        "Formulaires : React Hook Form + Zod",
+        "Backend : Laravel 13 (PHP 8.3/8.4), API REST",
+        "Authentification : Laravel Sanctum (SPA stateful, cookies httpOnly)",
+        "Base de données : PostgreSQL",
+        "Outils : Axios, jsPDF"
+      ]
+    },
+    {
+      "type": "content",
+      "slide_intent": "context",
+      "role": "flow",
+      "title": "Architecture",
+      "bullets": [
+        "Architecture découplée Frontend/Backend",
+        "Frontend (Next.js) : App Router, routes groupées (dashboard), features modulaires, stores Zustand",
+        "Backend (Laravel) : API REST versionnée (/api/v1), contrôleurs, modèles Eloquent, middlewares (auth:sanctum, permissions)",
+        "Authentification stateful via Sanctum (cookies) avec proxy Next.js (/api/* → backend)",
+        "Contrôle d'accès basé sur rôles/permissions (seeder centralisé)",
+        "Données de référence (localisation) partagées, adresses normalisées",
+        "Modules métier organisés par domaine (abonnés, compteurs, missions, etc.)"
+      ]
+    },
+    {
+      "type": "content",
+      "slide_intent": "evidence",
+      "role": "evidence",
+      "title": "État d'avancement",
+      "bullets": [
+        "Modules principaux implémentés et fonctionnels (21 migrations, 48 modèles, 45 contrôleurs)",
+        "Authentification, rôles/permissions, journal d'audit opérationnels",
+        "Gestion complète : abonnés, installations, compteurs, relevés, consommations",
+        "Gestion des interventions : incidents, missions, inspections, réclamations",
+        "Tableau de bord, statistiques, rapports, documents intégrés",
+        "Paramètres, préférences utilisateur, thème clair/sombre disponibles",
+        "Jeu de données de démonstration et seeders complets"
+      ]
+    },
+    {
+      "type": "content",
+      "slide_intent": "evidence",
+      "role": "chart",
+      "title": "Données du système (état actuel)",
+      "bullets": [
+        "Utilisateurs : 21 (dont rôles variés)",
+        "Abonnés : 17 | Installations : 17 | Compteurs : 27",
+        "Relevés : 30 | Consommations : 30",
+        "Missions : 21 | Inspections : 17 | Incidents : 12 | Réclamations : 15",
+        "Rapports : 14 | Documents : 16 | Notifications : 16 | Journal d'audit : 20",
+        "Paramètres système configurés"
+      ]
+    },
+    {
+      "type": "content",
+      "slide_intent": "evidence",
+      "role": "comparison",
+      "title": "Résultats obtenus",
+      "bullets": [
+        "Plateforme unifiée remplaçant les processus fragmentés",
+        "Traçabilité complète de toutes les actions (audit logs)",
+        "Contrôle d'accès strict par rôle pour chaque module",
+        "Génération automatique de rapports PDF avec archivage dans Documents",
+        "Suivi en temps réel des interventions avec historique",
+        "Tableau de bord et statistiques pour le pilotage",
+        "Interface moderne, responsive, avec thèmes et préférences utilisateur"
+      ]
+    },
+    {
+      "type": "content",
+      "slide_intent": "evidence",
+      "role": "evidence",
+      "title": "Difficultés rencontrées",
+      "bullets": [
+        "Complexité de la modélisation des relations métier (abonnés-adresses-installations-compteurs)",
+        "Gestion fine des permissions et cohérence entre frontend/backend",
+        "Authentification Sanctum en mode SPA avec cookies httpOnly et proxy Next.js",
+        "Normalisation des adresses et intégration du référentiel géographique",
+        "Traçabilité des workflows (statuts incidents/missions/réclamations)",
+        "Génération de rapports PDF et intégration avec le système de documents",
+        "Synchronisation entre UI et droits d'accès (filtrage sidebar/navigation)"
+      ]
+    },
+    {
+      "type": "content",
+      "slide_intent": "recommendation",
+      "role": "standard",
+      "title": "Perspectives",
+      "bullets": [
+        "Déploiement en environnement de production avec supervision",
+        "Renforcement des tests automatisés (unitaires/intégration)",
+        "Optimisation des performances et pagination avancée",
+        "Extension des tableaux de bord avec indicateurs clés plus poussés"
+      ]
+    }
+  ]
+}

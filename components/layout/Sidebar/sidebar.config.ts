@@ -1,0 +1,35 @@
+import {
+  FiGrid, FiUsers, FiActivity, FiZap, FiAlertCircle,
+  FiAlertTriangle, FiClipboard, FiCheckSquare, FiFileText,
+  FiBarChart2, FiUser, FiSettings, FiShield, FiKey, FiLink, FiSliders, FiClock, FiArchive, FiBell, FiMapPin, FiRefreshCw,
+} from 'react-icons/fi';
+import type { SidebarNavItem } from './Sidebar.types';
+
+export const sidebarNavItems: SidebarNavItem[] = [
+  { label: 'Accueil', href: '/dashboard', icon: FiGrid },
+  { label: 'Localisation', href: '/localisation', icon: FiMapPin },
+  { label: 'Utilisateurs', href: '/users', icon: FiUser },
+  { label: 'Journaux d’audit', href: '/audit-logs', icon: FiArchive },
+  { label: 'Notifications', href: '/notifications', icon: FiBell },
+  // { label: 'Abonnés', href: '/subscribers', icon: FiUsers },
+  // { label: 'Compteurs', href: '/meters', icon: FiActivity },
+  // { label: 'Consommations', href: '/consumptions', icon: FiZap },
+  // { label: 'Statistiques consommation', href: '/consumption-statistics', icon: FiZap },
+  // { label: 'Alertes consommation', href: '/consumption-alerts', icon: FiAlertCircle },
+  // { label: 'Réclamations', href: '/complaints', icon: FiAlertCircle },
+  // { label: 'Incidents', href: '/incidents', icon: FiAlertTriangle },
+  // { label: 'Missions', href: '/missions', icon: FiClipboard },
+  // { label: 'Types de mission', href: '/mission-types', icon: FiClipboard },
+  // // { label: 'Inspections', href: '/inspections', icon: FiCheckSquare },
+  // { label: 'Résultats inspection', href: '/inspection-results', icon: FiCheckSquare },
+  // { label: 'Rapports', href: '/reports', icon: FiFileText },
+  // { label: 'Statistiques et analyses', href: '/reporting', icon: FiBarChart2 },
+  // { label: 'Rôles', href: '/roles', icon: FiShield },
+  // { label: 'Permissions', href: '/permissions', icon: FiKey },
+  // // { label: 'Affectations', href: '/user-roles', icon: FiLink },
+  // { label: 'Droits des rôles', href: '/role-permissions', icon: FiSliders },
+  // { label: 'Historique incidents', href: '/incident-histories', icon: FiClock },
+  // { label: 'Relevés compteurs', href: '/meter-readings', icon: FiClipboard },
+  // { label: 'Changements compteurs', href: '/meter-changes', icon: FiRefreshCw },
+  // { label: 'Paramètres', href: '/settings', icon: FiSettings },
+];

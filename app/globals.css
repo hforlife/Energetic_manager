@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+/* 1. CONFIGURATION DU THÈME DE BASE (VARIABLES CSS) */
+@layer base {
+  /* Mode Clair (Default Light Mode) — Identité EDM */
+  :root {
+    /* Fond / texte */
+    --background: hsl(216 33% 97%);        /* #F8FAFC · GRAY 50 */
+    --foreground: hsl(215 40% 22%);        /* #1E293B-ish · GRAY 700+ */
+
+    /* Surfaces */
+    --card: hsl(0 0% 100%);                /* #FFFFFF */
+    --card-foreground: hsl(215 40% 22%);
+
+    /* EDM BLUE #0054A6 ≈ hsl(210 100% 33%) — couleur dominante */
+    --primary: hsl(210 100% 33%);          /* #0054A6 · boutons, actions */
+    --primary-foreground: hsl(0 0% 100%);
+
+    --secondary: hsl(210 100% 33%);        /* #0054A6 · liens, accents, focus */
+    --secondary-foreground: hsl(0 0% 100%);
+
+    /* Bleu ciel EDM (complément graphique) — nuance plus claire pour les graphiques */
+    --tertiary: hsl(206 88% 48%);
+    --tertiary-foreground: hsl(0 0% 100%);
+
+    /* EDM GREEN #009639 ≈ hsl(143 100% 29%) — succès / validation */
+    --success: hsl(143 100% 29%);
+    --success-foreground: hsl(0 0% 100%);
+
+    /* EDM ERROR #D32F2F / WARNING #F59E0B */
+    --danger: hsl(0 65% 51%);
+    --danger-foreground: hsl(0 0% 100%);
+    --warning: hsl(38 92% 50%);
+    --warning-foreground: hsl(0 0% 100%);
+
+    --muted: hsl(210 20% 94%);            /* #EEF2F6 */
+    --muted-foreground: hsl(215 16% 47%);   /* #64748B · GRAY 500 */
+
+    --input: hsl(210 20% 92%);
+    --ring: hsl(210 100% 33%);             /* EDM blue focus */
+
+    /* Sidebar — bleu foncé EDM #003B73 ≈ hsl(209 100% 23%) */
+    --sidebar-bg: hsl(209 100% 23%);        /* #003B73 · EDM BLUE DARK */
+    --sidebar-fg: hsl(210 40% 98%);
+    --sidebar-active: hsl(210 90% 55%);     /* bleu EDM lumineux sur navy */
+
+    /* Badges d'état */
+    --status-urgent-bg: hsl(0 75% 96%);     /* rouge très pâle */
+    --status-urgent-fg: hsl(0 65% 51%);     /* EDM ERROR #D32F2F */
+
+    --status-active-bg: hsl(210 80% 96%);   /* EDM BLUE LIGHT #EAF3FB */
+    --status-active-fg: hsl(210 100% 33%);  /* EDM BLUE */
+
+    --status-success-bg: hsl(143 70% 95%);  /* EDM GREEN LIGHT #E8F7EF */
+    --status-success-fg: hsl(143 100% 29%); /* EDM GREEN #009639 */
+
+    --status-warning-bg: hsl(38 100% 95%);
+    --status-warning-fg: hsl(38 92% 45%);
+
+    --status-neutral-bg: hsl(210 20% 94%);
+    --status-neutral-fg: hsl(215 16% 47%);
+
+    --border-color: hsl(214 24% 82%);
+  }
+
+  /* Mode Sombre (Dark Mode) — activated by .dark class on <html> */
+  .dark,
+  [data-theme="dark"] {
+    /* Palette nocturne EDM — nuancier bleu profond (éviter le noir pur) */
+    --background: hsl(220 49% 8%);          /* #0B1220 */
+    --foreground: hsl(210 40% 98%);         /* #F8FAFC */
+
+    --card: hsl(221 39% 11%);               /* #111827 · surface */
+    --card-foreground: hsl(210 40% 98%);
+
+    /* Bleu EDM lumineux — plus visible sur fond sombre */
+    --primary: hsl(210 90% 52%);
+    --primary-foreground: hsl(0 0% 100%);
+
+    --secondary: hsl(210 90% 58%);
+    --secondary-foreground: hsl(0 0% 100%);
+
+    --tertiary: hsl(204 90% 60%);
+
+    --success: hsl(143 70% 45%);
+    --success-foreground: hsl(0 0% 100%);
+
+    --danger: hsl(0 70% 60%);
+    --danger-foreground: hsl(0 0% 100%);
+    --warning: hsl(38 90% 55%);
+    --warning-foreground: hsl(0 0% 100%);
+
+    --muted: hsl(221 38% 15%);              /* #172033 · secondary surface */
+    --muted-foreground: hsl(217 20% 65%);
+
+    --input: hsl(221 38% 17%);
+    --ring: hsl(210 90% 58%);
+
+    --sidebar-bg: hsl(219 49% 9%);          /* plus profond que --card */
+    --sidebar-fg: hsl(210 40% 95%);
+    --sidebar-active: hsl(210 90% 58%);
+
+    --status-urgent-bg: hsl(0 55% 16%);
+    --status-urgent-fg: hsl(0 70% 62%);
+
+    --status-active-bg: hsl(210 60% 16%);
+    --status-active-fg: hsl(210 90% 66%);
+
+    --status-success-bg: hsl(143 45% 14%);
+    --status-success-fg: hsl(143 65% 55%);
+
+    --status-warning-bg: hsl(38 55% 15%);
+    --status-warning-fg: hsl(38 90% 60%);
+
+    --status-neutral-bg: hsl(220 25% 16%);
+    --status-neutral-fg: hsl(217 20% 65%);
+
+    --border-color: hsl(214 31% 20%);       /* #243244 */
+  }
+}
+
+/* 2. MAPPAGE TAILWIND CSS V4 (@theme inline) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-sidebar-fg: var(--sidebar-fg);
+  --color-sidebar-active: var(--sidebar-active);
+
+  --color-status-urgent-bg: var(--status-urgent-bg);
+  --color-status-urgent-fg: var(--status-urgent-fg);
+
+  --color-status-active-bg: var(--status-active-bg);
+  --color-status-active-fg: var(--status-active-fg);
+
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-success-fg: var(--status-success-fg);
+
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-fg: var(--status-warning-fg);
+
+  --color-status-neutral-bg: var(--status-neutral-bg);
+  --color-status-neutral-fg: var(--status-neutral-fg);
+
+  --color-border-custom: var(--border-color);
+
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+}
+
+/* 3. COMPOSANTS ET LAYOUTS GLOBAUX */
+@layer components {
+  /* Layout Structures Globale */
+  .app-layout {
+    @apply flex min-h-screen bg-background text-foreground font-sans antialiased transition-colors duration-300;
+  }
+
+  body {
+    background-color: var(--background);
+  }
+
+  .main-container {
+    @apply flex-1 pl-64 flex flex-col min-h-screen bg-background transition-colors duration-300;
+    background-image: radial-gradient(
+      1100px 420px at 18% -8%,
+      color-mix(in srgb, var(--secondary) 7%, transparent),
+      transparent 65%
+    );
+  }
+
+  .sidebar {
+    @apply fixed inset-y-0 left-0 w-64 backdrop-blur-xl bg-sidebar-bg/90 text-sidebar-fg flex flex-col z-40 transition-all duration-300;
+    border-right: 1px solid color-mix(in srgb, var(--border-color) 45%, transparent);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--sidebar-bg) 96%, white) 0%,
+      var(--sidebar-bg) 40%,
+      color-mix(in srgb, var(--sidebar-bg) 96%, black) 100%
+    );
+  }
+
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors;
+    color: hsl(210 20% 78%);
+  }
+
+  .sidebar-nav-item:hover {
+    color: white;
+    background: hsl(0 0% 100% / 0.08);
+  }
+
+  .sidebar-nav-item-active {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold shadow-md transition-colors;
+    background: var(--sidebar-active);
+    color: white;
+  }
+
+  .main-content {
+    /* Gouttière unique alignée sur le Topbar (px-6) — pas de centrage max-w,
+       le contenu reste fluide et aligné à gauche comme la barre supérieure. */
+    @apply w-full px-6 py-5;
+  }
+
+  /* Composants UI Réutilisables */
+  .card-base {
+    @apply backdrop-blur-xl text-card-foreground rounded-2xl shadow-sm p-4 transition-all duration-300;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    border: 1px solid var(--border-color);
+  }
+
+  /* Glassmorphism — surfaces translucides contrôlées */
+  .glass {
+    @apply backdrop-blur-xl shadow-lg;
+    background: color-mix(in srgb, var(--card) 65%, transparent);
+    border: 1px solid var(--border-color);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl shadow-lg rounded-2xl transition-colors duration-200;
+    padding: var(--density-card-p, 1rem);
+    background: color-mix(in srgb, var(--card) 65%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border-color) 85%, transparent);
+    box-shadow: 0 4px 16px -4px color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+  /* Pas de soulèvement au survol : les cartes sont des surfaces statiques,
+       seules les lignes cliquables déclenchent leur propre retour visuel. */
+
+  .glass-card-subtle {
+    @apply backdrop-blur-md shadow-md rounded-xl transition-all duration-200;
+    padding: var(--density-card-p, 1rem);
+    background: color-mix(in srgb, var(--card) 45%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent);
+  }
+
+  .glass-card-subtle:hover {
+    background: color-mix(in srgb, var(--card) 60%, transparent);
+  }
+
+  .glass-modal {
+    @apply backdrop-blur-xl shadow-2xl rounded-2xl;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    border: 1px solid var(--border-color);
+  }
+
+  .input-base {
+    /* Hauteur de contrôle unique : 44px, alignée sur <Input> et <Button> md */
+    @apply h-11 w-full px-4 rounded-xl bg-muted border border-transparent text-sm text-foreground placeholder:text-muted-foreground focus:bg-card focus:border-ring focus:outline-none transition-all;
+  }
+
+  .btn-primary {
+    @apply h-11 px-5 rounded-xl bg-primary text-primary-foreground font-medium hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply h-11 px-5 rounded-xl bg-secondary text-secondary-foreground font-medium hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm;
+  }
+
+  .btn-outline {
+    @apply h-11 px-5 rounded-xl bg-card text-foreground font-medium hover:bg-muted transition-all inline-flex items-center justify-center gap-2;
+    border: 1px solid var(--border-color);
+  }
+
+  /* Badges d'état — système EDM */
+  .badge-urgent {
+    @apply px-3 py-1 rounded-full text-xs font-bold uppercase bg-status-urgent-bg text-status-urgent-fg;
+  }
+
+  .badge-active {
+    @apply px-3 py-1 rounded-full text-xs font-bold uppercase bg-status-active-bg text-status-active-fg;
+  }
+
+  .badge-success {
+    @apply px-3 py-1 rounded-full text-xs font-bold uppercase bg-status-success-bg text-status-success-fg;
+  }
+
+  .badge-warning {
+    @apply px-3 py-1 rounded-full text-xs font-bold uppercase bg-status-warning-bg text-status-warning-fg;
+  }
+
+  .badge-info {
+    @apply px-3 py-1 rounded-full text-xs font-bold uppercase bg-status-active-bg text-status-active-fg;
+  }
+
+  .badge-neutral {
+    @apply px-3 py-1 rounded-full text-xs font-bold uppercase bg-status-neutral-bg text-status-neutral-fg;
+  }
+}
+
+/* 4. DENSITÉ D'AFFICHAGE (préférence utilisateur `density`)
+ *
+ * Ces règles sont volontairement hors de `@layer components` : elles ne
+ * concurrencent aucun utilitaire Tailwind, elles ne font que fournir les
+ * valeurs par défaut des variables utilisées par les composants (tableaux,
+ * cartes). L'attribut `data-density` est posé sur `<html>` par le store des
+ * paramètres. */
+:root {
+  --density-cell-py: 0.75rem;
+  --density-head-h: 2.75rem;
+  --density-card-p: 1rem;
+}
+
+[data-density='compact'] {
+  --density-cell-py: 0.3rem;
+  --density-head-h: 2.25rem;
+  --density-card-p: 0.625rem;
+}

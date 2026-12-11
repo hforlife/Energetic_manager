@@ -1,0 +1,1 @@
+export { useComplaintsStore } from './complaints.store';
